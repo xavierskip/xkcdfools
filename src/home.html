@@ -42,6 +42,72 @@
                 <p>'s web page</p>
                 <p>UTC+8 <span id="time"> </span></p>
                 <p>--------------------------------- */</p>
+                <pre id="donut" aria-hidden="true"></pre>
+<script>
+/* donut: after Andy Sloane's donut.c, via ascii.rest/donut (MIT, @bas3line) */
+(function () {
+  var el = document.getElementById('donut');
+  if (!el) return;
+
+  var cols = 40, rows = 22, FPS = 30;
+  var RAMP = '.,-~:;=!*#$@';
+  var R1 = 1, R2 = 2, K2 = 6, ASPECT = 0.5;
+  var K1 = (cols - 2) / 2 / ((R1 + R2) / Math.sqrt(K2 * K2 - (R1 + R2) * (R1 + R2)));
+  var m = Math.sqrt(0.4 * 0.4 + 1 + 1);
+  var lx = -0.4 / m, ly = 1 / m, lz = -1 / m;
+  var out = new Array(cols * rows);
+  var depth = new Float32Array(cols * rows);
+
+  function frame(t) {
+    var A = 1 + t * 0.8, B = 1 + t * 0.35;
+    out.fill(' '); depth.fill(0);
+    var cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+    for (var th = 0; th < 6.283; th += 0.07) {
+      var ct = Math.cos(th), st = Math.sin(th);
+      for (var ph = 0; ph < 6.283; ph += 0.03) {
+        var cp = Math.cos(ph), sp = Math.sin(ph);
+        var h = R2 + R1 * ct;
+        var x = h * (cB * cp + sA * sB * sp) - R1 * st * cA * sB;
+        var y = h * (sB * cp - sA * cB * sp) + R1 * st * cA * cB;
+        var ooz = 1 / (K2 + cA * h * sp + R1 * st * sA);
+        var col = Math.floor(cols / 2 + K1 * ooz * x);
+        var row = Math.floor(rows / 2 - K1 * ASPECT * ooz * y);
+        if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
+        var k = col + row * cols;
+        if (ooz <= depth[k]) continue;
+        depth[k] = ooz;
+        var nx = ct * (cB * cp + sA * sB * sp) - st * cA * sB;
+        var ny = ct * (sB * cp - sA * cB * sp) + st * cA * cB;
+        var nz = cA * ct * sp + st * sA;
+        var i = Math.round(Math.max(0, nx * lx + ny * ly + nz * lz) * (RAMP.length - 1));
+        out[k] = RAMP[i];
+      }
+    }
+    var lines = [];
+    for (var r = 0; r < rows; r++) lines.push(out.slice(r * cols, (r + 1) * cols).join(''));
+    return lines.join('\n');
+  }
+
+  el.textContent = frame(0);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var visible = true, last = 0, t0 = performance.now();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(el);
+  }
+  (function tick(now) {
+    if (!el.isConnected) return;               // 被终端清屏/移除后自动停止
+    if (visible && now - last >= 1000 / FPS) {
+      last = now;
+      el.textContent = frame((now - t0) / 1000);
+    }
+    requestAnimationFrame(tick);
+  })(t0);
+})();
+</script>
+<style>
+  #donut { font-size: 10px; line-height: 1; margin: 0 auto; color:#11FC7C}
+</style>
             </div>
             <noscript>
             <p>Sorry, the CLI requires JavaScript to work. Please turn on JavaScript. NO GUI Interface.</p>
