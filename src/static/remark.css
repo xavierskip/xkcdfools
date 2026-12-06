@@ -11,7 +11,7 @@
     --primary-brighter-color: 231,53,15;
 }
 /* 跟随blog的配色 */
-::selection {
+:root::selection {
   background: rgba(114,185,255,0.4);
 }
 @media (prefers-color-scheme: dark) {
@@ -30,7 +30,7 @@
         --primary-brighter-color: 87,211,93;
     }
   /* 跟随blog的配色 */
-  ::selection {
+  :root::selection {
     background: rgb(245 244 153);
     color:#4a4a3f;
   }
