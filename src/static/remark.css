@@ -17,14 +17,17 @@
         --color9:  #57d35d;
         --color10: #ffff9b;
         --color15: #57d35d;
+        --color19: #22073d;
         --color29: #57d35d;
         --color33: #57d35d;
         --color47: rgba(143,255,80,0.7);
+        --primary-background-color: 16,8,23;
         --primary-color: 87,211,93;
         --primary-brighter-color: 87,211,93;
     }
 }
-.dark .N_E:after {
-    background-color: #262626;
+/* 没有找到特定的属性名，每次版本更新都要修改! */
+.dark .R_E:after {
+    background-color: rgb(var(--primary-background-color));
     /* background-color: var(--color8); */
 }
