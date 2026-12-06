@@ -31,3 +31,7 @@
     background-color: rgb(var(--primary-background-color));
     /* background-color: var(--color8); */
 }
+/* 跟随blog的配色 */
+::selection {
+    background: rgba(65, 131, 196, 0.4);
+}
