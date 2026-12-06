@@ -10,6 +10,10 @@
     --primary-color: 252,105,73;
     --primary-brighter-color: 231,53,15;
 }
+/* 跟随blog的配色 */
+::selection {
+  background: rgba(114,185,255,0.4);
+}
 @media (prefers-color-scheme: dark) {
     :root .dark {
         --color7:  #22073d;
@@ -25,13 +29,14 @@
         --primary-color: 87,211,93;
         --primary-brighter-color: 87,211,93;
     }
+  /* 跟随blog的配色 */
+  ::selection {
+    background: rgb(245 244 153);
+    color:#4a4a3f;
+  }
 }
 /* 没有找到特定的属性名，每次版本更新都要修改! */
 .dark .R_E:after {
     background-color: rgb(var(--primary-background-color));
     /* background-color: var(--color8); */
-}
-/* 跟随blog的配色 */
-::selection {
-    background: rgba(65, 131, 196, 0.4);
 }
